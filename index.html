@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RetailNova · Talleres 1, 2, 3 y 4</title>
-<meta name="description" content="Proyecto RetailNova: arquitectura de datos (Taller 1), modelo estrella con SCD tipo 2 (Taller 2) y Data Vault con Medallion en PostgreSQL (Taller 3) y NoSQL con MongoDB, Cassandra y Neo4j (Taller 4).">
+<title>RetailNova · Talleres 1, 2, 3, 4 y 5</title>
+<meta name="description" content="Proyecto RetailNova: arquitectura de datos (Taller 1), modelo estrella con SCD tipo 2 (Taller 2) y Data Vault con Medallion en PostgreSQL (Taller 3) NoSQL con MongoDB, Cassandra y Neo4j (Taller 4) y lakehouse con Parquet y Delta Lake (Taller 5).">
 <style>
 :root{--bg:#f6f7f9;--surface:#fff;--ink:#14202b;--muted:#5b6b7a;--line:#dfe4ea;--brand:#0f766e;--brand-ink:#fff;--brand-soft:#e3f4f1;--warn:#b45309;--warn-soft:#fdf2e3;--bad:#be123c;--bad-soft:#fde8ee;--ok:#15803d;--side:#0e2a33;--side-ink:#d6e6ea;--star:#d97706}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1419;--surface:#151e25;--ink:#e6edf2;--muted:#93a4b3;--line:#263540;--brand:#2dd4bf;--brand-ink:#04211e;--brand-soft:#10312e;--warn:#fbbf24;--warn-soft:#33270f;--bad:#fb7185;--bad-soft:#3a1722;--ok:#4ade80;--side:#0a1217;--side-ink:#b9ccd6}}
@@ -285,7 +285,7 @@ tr.new td{animation:flash 1.2s ease-out}
 .fnav{display:none;justify-content:space-between;gap:10px;margin:28px 0 0}
 body[data-focus] .fnav{display:flex}
 body[data-focus] main>[data-t]{display:none}
-body[data-focus=story] main>[data-t=story],body[data-focus=t1] main>[data-t=t1],body[data-focus=t2] main>[data-t=t2],body[data-focus=t3] main>[data-t=t3],body[data-focus=t4] main>[data-t=t4],body[data-focus=conc] main>[data-t=conc]{display:block}
+body[data-focus=story] main>[data-t=story],body[data-focus=t1] main>[data-t=t1],body[data-focus=t2] main>[data-t=t2],body[data-focus=t3] main>[data-t=t3],body[data-focus=t4] main>[data-t=t4],body[data-focus=t5] main>[data-t=t5],body[data-focus=conc] main>[data-t=conc]{display:block}
 body[data-focus] main>.part{margin-top:0}
 @media (max-width:900px){.sstep,.ccgrid{grid-template-columns:minmax(0,1fr)}.hrow{grid-template-columns:90px minmax(0,1fr) 30px}.grow{grid-template-columns:104px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.a{opacity:1;animation:none!important}.glinks,.gcv,.sbar i,.hrow .fill,.gb i{transition:none}}
@@ -309,6 +309,27 @@ body[data-focus] main>.part{margin-top:0}
 #qa4 p{margin:8px 0 4px;font-size:15px}
 @media (max-width:900px){.qout{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){#nhsvg [data-n],#nhedges path{transition:none}}
+
+/* ===== Taller 5 ===== */
+.sdots button[data-ch=t5]{border-color:#0891b2}.sdots button[data-ch=t5][aria-current=step]{background:#0891b2}
+.c-t5{background:#0891b2}
+.g6{background:#22d3ee}
+.sw{display:grid;gap:8px;margin:12px 0}
+.sw .sr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--bg);font-size:14px}
+.sw .sr b{font-variant-numeric:tabular-nums}
+.sw .sr.off{opacity:.45}
+.sw .sr.err{border-color:var(--bad);background:var(--bad-soft)}
+.hbars.t5 .hrow{grid-template-columns:130px minmax(0,1fr) 110px}
+#qa5 details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--bg);margin:8px 0}
+#qa5 summary{cursor:pointer;font-weight:600;font-size:15px}
+#qa5 p{margin:8px 0 4px;font-size:15px}
+.rgs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.rgs div{border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;font-size:13px;background:var(--bg);transition:opacity .25s,background .25s}
+.rgs div b{display:block;font-size:15px}
+.rgs div.open{background:var(--brand-soft);border-color:var(--brand)}
+.rgs div.skip{opacity:.35}
+@media (max-width:900px){.hbars.t5 .hrow{grid-template-columns:90px minmax(0,1fr) 90px}.rgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.rgs div{transition:none}}
 </style>
 </head>
 <body>
@@ -316,7 +337,7 @@ body[data-focus] main>.part{margin-top:0}
 <div class="layout">
 <nav class="side" id="side" aria-label="Secciones">
   <div class="brand">RetailNova</div>
-  <div class="sub">Técnicas Avanzadas de Datos<br>Talleres 1 · 2 · 3 · 4</div>
+  <div class="sub">Técnicas Avanzadas de Datos<br>Talleres 1 · 2 · 3 · 4 · 5</div>
   <div class="focus" role="group" aria-label="Qué mostrar">
     <span class="flabel">Ver</span>
     <button type="button" class="fchip on" data-f="all">Todo</button>
@@ -325,6 +346,7 @@ body[data-focus] main>.part{margin-top:0}
     <button type="button" class="fchip" data-f="t2">T2</button>
     <button type="button" class="fchip" data-f="t3">T3</button>
     <button type="button" class="fchip" data-f="t4">T4</button>
+    <button type="button" class="fchip" data-f="t5">T5</button>
     <button type="button" class="fchip" data-f="conc">Fin</button>
   </div>
   <div class="ngrp open" data-g="intro">
@@ -355,6 +377,11 @@ body[data-focus] main>.part{margin-top:0}
     <div class="glinks"><div>
       <a href="#t4">Presentación</a><a href="#t4-entorno">Entorno Docker</a><a href="#t4-mongo">MongoDB</a><a href="#t4-cassandra">Cassandra</a><a href="#t4-neo4j">Neo4j</a><a href="#t4-comparacion">Comparación</a><a href="#t4-respuestas">Respuestas</a><a href="#t4-cierre">Bitácora y cierre</a></div></div>
   </div>
+  <div class="ngrp" data-g="t5">
+    <button type="button" class="ghead" aria-expanded="false"><span class="gdot g6"></span><span class="gname">Taller 5 · Lakehouse</span><span class="gcv" aria-hidden="true">▸</span><i class="gp"></i></button>
+    <div class="glinks"><div>
+      <a href="#t5">Presentación</a><a href="#t5-entorno">Capas del lakehouse</a><a href="#t5-parquet">CSV frente a Parquet</a><a href="#t5-silver">Bronze y Silver</a><a href="#t5-historial">Historial y mantenimiento</a><a href="#t5-gold">Gold</a><a href="#t5-comparacion">Warehouse vs lakehouse</a><a href="#t5-respuestas">Respuestas</a><a href="#t5-cierre">Bitácora y cierre</a></div></div>
+  </div>
   <div class="ngrp" data-g="conc">
     <button type="button" class="ghead" aria-expanded="false"><span class="gdot g4"></span><span class="gname">Cierre</span><span class="gcv" aria-hidden="true">▸</span><i class="gp"></i></button>
     <div class="glinks"><div><a href="#conclusiones">Conclusiones por taller</a><a href="#entregables">Entregables</a></div></div>
@@ -363,17 +390,18 @@ body[data-focus] main>.part{margin-top:0}
 </nav>
 <main>
 <section class="hero hero2" id="inicio">
-  <div class="eyebrow">Técnicas Avanzadas de Gestión de Datos · Semanas 1, 2, 3 y 4</div>
-  <h1>RetailNova: de la arquitectura de datos al NoSQL, en cuatro talleres</h1>
-  <p class="lead">Una cadena de 12 tiendas en el Valle del Cauca quiere dejar de reportar «lo de ayer». En cuatro talleres construimos la respuesta paso a paso: <strong>primero la arquitectura</strong>, después <strong>el modelo de ventas</strong>, luego <strong>un Data Vault en PostgreSQL</strong> que no olvida nada y por último <strong>tres motores NoSQL</strong> (MongoDB, Cassandra y Neo4j) para las preguntas que SQL no resuelve bien.</p>
-  <p class="muted small">Maestría en Computación para Desarrollo de Apps Inteligentes<br><strong>Integrante:</strong> Julian Andres Quimbayo Castro (roles simulados: Arquitecto, Modelador, Ingeniero de Datos y Desarrollador NoSQL)<br><strong>Presentado al Docente:</strong> Ing. Alexander Yela Reyes</p>
+  <div class="eyebrow">Técnicas Avanzadas de Gestión de Datos · Semanas 1, 2, 3, 4 y 5</div>
+  <h1>RetailNova: de la arquitectura de datos al lakehouse, en cinco talleres</h1>
+  <p class="lead">Una cadena de 12 tiendas en el Valle del Cauca quiere dejar de reportar «lo de ayer». En cinco talleres construimos la respuesta paso a paso: <strong>primero la arquitectura</strong>, después <strong>el modelo de ventas</strong>, luego <strong>un Data Vault en PostgreSQL</strong> que no olvida nada y por último <strong>tres motores NoSQL</strong> (MongoDB, Cassandra y Neo4j) para las preguntas que SQL no resuelve bien y, al final, <strong>un lakehouse con Parquet y Delta Lake</strong> que junta lo mejor del lago y del warehouse.</p>
+  <p class="muted small">Maestría en Computación para Desarrollo de Apps Inteligentes<br><strong>Integrante:</strong> Julian Andres Quimbayo Castro (roles simulados: Arquitecto, Modelador, Ingeniero de Datos, Desarrollador NoSQL e Ingeniero de Lakehouse)<br><strong>Presentado al Docente:</strong> Ing. Alexander Yela Reyes</p>
   <p><a class="cta" href="#historia">▶ Ver la historia paso a paso</a></p>
   <div class="kpis">
     <div class="kpi"><b data-count="12">12</b>tiendas en el Valle del Cauca</div>
-    <div class="kpi"><b data-count="4">4</b>talleres, un solo hilo</div>
+    <div class="kpi"><b data-count="5">5</b>talleres, un solo hilo</div>
     <div class="kpi"><b data-count="1380300" data-fmt="cop">1.380.300</b>COP en ventas auditadas (Taller 3)</div>
     <div class="kpi"><b data-count="17">17</b>objetos en el modelo final (T3)</div>
     <div class="kpi"><b data-count="3">3</b>motores NoSQL comparados (T4)</div>
+    <div class="kpi"><b data-count="201933" data-fmt="cop">201.933</b>filas en el bronze del lakehouse (T5)</div>
   </div>
   <div class="journey" id="ruta">
     <a class="step" href="#t1">
@@ -400,13 +428,19 @@ body[data-focus] main>.part{margin-top:0}
       <p class="small">Los mismos pedidos en MongoDB, Cassandra y Neo4j: documento, columna ancha y grafo, con la pregunta «los pedidos de Ana».</p>
       <span class="tag">Un motor por tipo de pregunta</span>
     </a>
+    <a class="step" href="#t5">
+      <span class="n">Semana 5</span>
+      <h3>Lakehouse</h3>
+      <p class="small">Los CSV de las tiendas pasan a Parquet y a tablas Delta con capas bronze, silver y gold, MERGE, viaje en el tiempo y mantenimiento.</p>
+      <span class="tag">Archivos abiertos + registro de transacciones</span>
+    </a>
   </div>
 </section>
 
 <section id="historia" data-t="story">
   <div class="eyebrow">Story time</div>
   <h2>Cómo se construyó RetailNova, paso a paso</h2>
-  <p>De los requerimientos a los tres motores NoSQL en 15 escenas. Avanza con los botones, con las flechas del teclado o tocando un punto de la línea de tiempo.</p>
+  <p>De los requerimientos al lakehouse, pasando por los tres motores NoSQL, en 19 escenas. Avanza con los botones, con las flechas del teclado o tocando un punto de la línea de tiempo.</p>
   <div class="story" id="story" tabindex="0" aria-label="Historia interactiva del proyecto">
     <ol class="sdots" id="sdots" aria-label="Escenas"></ol>
     <div class="sstage" id="sstage">
@@ -669,6 +703,70 @@ body[data-focus] main>.part{margin-top:0}
       </svg></figure>
     </article>
 
+
+    <article class="sstep" data-ch="t5" data-label="CSV frente a Parquet">
+      <div class="stext"><span class="schip c-t5">Taller 5 · Lakehouse</span><h3>El mismo mes de ventas, diez veces más pequeño</h3>
+        <p>El lakehouse empieza con los CSV que envían las tiendas: <strong>37 archivos</strong> en <code>landing</code>. Las ventas de julio son 99.583 líneas; guardadas como <strong>Parquet</strong> con zstd pasan de <strong>4,88 MB a 0,47 MB</strong>.</p>
+        <p>Y la consulta «unidades por tienda» tarda <strong>5 ms</strong> en Parquet frente a 128 ms en CSV: solo lee las columnas <code>tienda</code> y <code>cantidad</code> (69,9 KB) en lugar de todo el archivo (4.993,9 KB).</p>
+        <p class="learn">Aprendizaje: Parquet guarda por columnas, comprime mejor y lee solo lo que la consulta necesita.</p></div>
+      <figure class="sscene svgfig"><svg viewBox="0 0 560 330" role="img" aria-label="Tamaño del CSV frente a Parquet con snappy y zstd, y tiempo de consulta">
+        <g class="a" style="--d:.1s"><text class="t" x="8" y="30">Tamaño del archivo de julio</text>
+          <text class="s" x="8" y="62">CSV</text><rect class="bar2" x="70" y="46" width="380" height="22" rx="5"/><text class="k" x="458" y="62">4,88 MB</text></g>
+        <g class="a" style="--d:.7s"><text class="s" x="8" y="98">snappy</text><rect class="bar1" x="70" y="82" width="55" height="22" rx="5"/><text class="k" x="133" y="98">0,70 MB</text></g>
+        <g class="a" style="--d:1.2s"><text class="s" x="8" y="134">zstd</text><rect class="bar1" x="70" y="118" width="37" height="22" rx="5"/><text class="k" x="115" y="134">0,47 MB · 10,4 veces menos</text></g>
+        <g class="a" style="--d:1.7s"><rect class="node" x="8" y="172" width="262" height="130" rx="10"/><text class="t" x="20" y="198">Consulta por tienda · CSV</text><text x="20" y="250" style="font:800 40px system-ui;fill:#d97706">128 ms</text><text class="s" x="20" y="274">lee 4.993,9 KB, todo el archivo</text></g>
+        <g class="a" style="--d:2.2s"><rect class="node fact" x="290" y="172" width="262" height="130" rx="10"/><text class="t" x="302" y="198">Consulta por tienda · Parquet</text><text x="302" y="250" style="font:800 40px system-ui;fill:#0f766e">5 ms</text><text class="s" x="302" y="274">lee 69,9 KB: solo 2 columnas</text></g>
+      </svg></figure>
+    </article>
+
+    <article class="sstep" data-ch="t5" data-label="Bronze, silver y duplicados">
+      <div class="stext"><span class="schip c-t5">Taller 5 · Lakehouse</span><h3>Bronze lo guarda todo; silver limpia y encuentra lo repetido</h3>
+        <p><strong>Bronze</strong> recibe todo como texto, sin corregir: 201.933 filas, incluido el reenvío del 15 de agosto y las correcciones. <strong>Silver</strong> les pone tipos, toma el precio del catálogo, calcula el valor y particiona por mes.</p>
+        <p>Pero el <code>append</code> no comprueba nada: silver llegó a 201.411 filas con solo 198.323 líneas distintas, <strong>3.088 duplicadas</strong>. Se borran con <code>DELETE</code> y las 7 correcciones se aplican con <code>MERGE</code>: 5 actualizadas y 2 insertadas.</p>
+        <p class="learn">Aprendizaje: sin clave primaria, la idempotencia hay que construirla; bronze conserva el origen para poder hacerlo.</p></div>
+      <figure class="sscene svgfig"><svg viewBox="0 0 560 330" role="img" aria-label="Capas bronze, silver y gold con sus filas, y el reenvío duplicado de 3.088 filas">
+        <g class="edge"><path d="M178 80 L204 80"/><path d="M366 80 L392 80"/></g>
+        <g class="a" style="--d:.1s"><rect class="node lb" x="8" y="30" width="170" height="100" rx="10"/><text class="t" x="20" y="56">bronze</text><text class="s" x="20" y="76">texto, sin tocar</text><text class="k" x="20" y="108">201.933 filas</text></g>
+        <g class="a" style="--d:.6s"><rect class="node ls" x="204" y="30" width="162" height="100" rx="10"/><text class="t" x="216" y="56">silver</text><text class="s" x="216" y="76">tipos · mes · sin repetidos</text><text class="k" x="216" y="108">198.792 filas</text></g>
+        <g class="a" style="--d:1.1s"><rect class="node lg" x="392" y="30" width="160" height="100" rx="10"/><text class="t" x="404" y="56">gold</text><text class="s" x="404" y="76">resúmenes para gerencia</text><text class="k" x="404" y="108">2 tablas</text></g>
+        <g class="a" style="--d:1.6s"><rect class="node bad" x="8" y="160" width="262" height="140" rx="10"/><text class="t" x="20" y="186">Paso 18 · append sin control</text><text class="k" x="20" y="214">201.411 filas</text><text class="k" x="20" y="234">198.323 líneas distintas</text><text class="k hl" x="20" y="262">= 3.088 duplicadas</text><text class="s" x="20" y="285">vienen del reenvío del 15 de agosto</text></g>
+        <g class="a" style="--d:2.1s"><rect class="node ok" x="290" y="160" width="262" height="140" rx="10"/><text class="t" x="302" y="186">Pasos 19-20 · se corrige</text><text class="k" x="302" y="214">DELETE: −3.088 filas</text><text class="k" x="302" y="234">MERGE: 5 actualiz. + 2 insert.</text><text class="s" x="302" y="262">7 filas cambiadas reescribieron</text><text class="s" x="302" y="280">un archivo de ~99.500 filas</text></g>
+      </svg></figure>
+    </article>
+
+    <article class="sstep" data-ch="t5" data-label="Delta log y viaje en el tiempo">
+      <div class="stext"><span class="schip c-t5">Taller 5 · Lakehouse</span><h3>Cada cambio es una versión, hasta que alguien limpia</h3>
+        <p>Una tabla Delta son archivos Parquet más un <code>_delta_log</code>: cada operación suma una versión y se puede leer la tabla como estaba. La versión 0 del cliente CC10000123 aún muestra <strong>33 filas</strong> aunque en la versión actual tiene 0.</p>
+        <p><code>optimize</code> juntó 27 archivos pequeños en uno, pero el disco pasó de 37 a 38 archivos. Solo <code>vacuum</code> los borró (quedaron 3) y entonces el viaje a la versión 0 falló con <code>FileNotFoundError</code>.</p>
+        <p class="learn">Aprendizaje: borrar no es olvidar; para cumplir Habeas Data hay que correr vacuum y limpiar landing y bronze.</p></div>
+      <figure class="sscene svgfig"><svg viewBox="0 0 560 330" role="img" aria-label="Línea de versiones de silver y cantidad de archivos antes y después de optimize y vacuum">
+        <g class="edge"><path d="M30 70 L525 70"/></g>
+        <g class="a" style="--d:.1s"><circle class="pt" cx="30" cy="70" r="7"/><text class="k" x="30" y="50" text-anchor="middle">v0</text><text class="s" x="30" y="98" text-anchor="middle">julio</text></g>
+        <g class="a" style="--d:.5s"><circle class="pt" cx="160" cy="70" r="7"/><text class="k" x="160" y="50" text-anchor="middle">v16</text><text class="s" x="160" y="98" text-anchor="middle">+3.088 repetidas</text></g>
+        <g class="a" style="--d:.9s"><circle class="pt" cx="290" cy="70" r="7"/><text class="k" x="290" y="50" text-anchor="middle">v33-34</text><text class="s" x="290" y="98" text-anchor="middle">DELETE · MERGE</text></g>
+        <g class="a" style="--d:1.3s"><circle class="pt" cx="410" cy="70" r="7"/><text class="k" x="410" y="50" text-anchor="middle">v36</text><text class="s" x="410" y="98" text-anchor="middle">borra cliente</text></g>
+        <g class="a" style="--d:1.7s"><circle class="pt" cx="525" cy="70" r="7"/><text class="k" x="525" y="50" text-anchor="middle">v39</text><text class="s" x="525" y="98" text-anchor="middle">vacuum</text></g>
+        <g class="a" style="--d:2s"><text class="t" x="8" y="142">Archivos de la tabla / archivos en disco</text>
+          <text class="s" x="8" y="172">antes</text><rect class="bar1" x="80" y="158" width="203" height="20" rx="4"/><text class="k" x="290" y="173">29 / 37</text>
+          <text class="s" x="8" y="204">optimize</text><rect class="bar1" x="80" y="190" width="21" height="20" rx="4"/><rect class="bar2" x="101" y="190" width="188" height="20" rx="4"/><text class="k" x="296" y="205">3 / 38</text>
+          <text class="s" x="8" y="236">vacuum</text><rect class="bar1" x="80" y="222" width="21" height="20" rx="4"/><text class="k" x="108" y="237">3 / 3</text></g>
+        <g class="a" style="--d:2.5s"><rect class="sq bad" x="8" y="262" width="544" height="44" rx="8"/><text class="k" x="20" y="282">version=0 tras vacuum → FileNotFoundError</text><text class="s" x="20" y="298">el log recuerda la versión, pero el Parquet ya no existe</text></g>
+      </svg></figure>
+    </article>
+
+    <article class="sstep" data-ch="t5" data-label="Warehouse frente a lakehouse">
+      <div class="stext"><span class="schip c-t5">Taller 5 · Lakehouse</span><h3>Lo que gana y lo que pierde frente al warehouse</h3>
+        <p>El lakehouse guarda archivos abiertos en carpetas baratas, con historial y evolución de esquema incorporados. Pero ya no hay clave primaria que rechace un reenvío, ni <code>UPDATE</code> en el lugar, ni mantenimiento automático.</p>
+        <p>Silver rechazó la columna nueva <code>canal</code> (<code>SchemaMismatchError</code>) hasta que se pidió <code>schema_mode='merge'</code>: entonces aceptó los 515 registros de la tienda en línea. Gold resume todo: <strong>Aseo</strong> fue la categoría líder, con $826,0 millones en agosto.</p>
+        <p class="learn">Aprendizaje: el lakehouse da flexibilidad y bajo costo, a cambio de asumir la disciplina que antes ponía el motor.</p></div>
+      <figure class="sscene svgfig"><svg viewBox="0 0 560 330" role="img" aria-label="Comparación entre warehouse en PostgreSQL y lakehouse en Delta Lake">
+        <g class="a" style="--d:.1s"><rect class="col c1" x="8" y="10" width="262" height="305" rx="12"/><text class="t" x="22" y="36">Warehouse · PostgreSQL</text><text class="s" x="22" y="58">el motor pone las reglas</text>
+          <text class="k" x="22" y="100">PK rechaza (ticket, linea)</text><text class="k" x="22" y="140">UPDATE en el lugar</text><text class="k" x="22" y="180">ALTER TABLE explícito</text><text class="k" x="22" y="220">DELETE y listo</text><text class="s" x="22" y="290">historial: tablas de auditoría</text></g>
+        <g class="a" style="--d:.8s"><rect class="col c2" x="290" y="10" width="262" height="305" rx="12"/><text class="t" x="304" y="36">Lakehouse · Parquet + Delta</text><text class="s" x="304" y="58">el equipo pone la disciplina</text>
+          <text class="k" x="304" y="100">append aceptó 3.088 repetidas</text><text class="k" x="304" y="140">MERGE reescribe el archivo</text><text class="k" x="304" y="180">esquema rechazado / merge</text><text class="k" x="304" y="220">DELETE + vacuum + capas</text><text class="s" x="304" y="290">historial: cada versión en el log</text></g>
+      </svg></figure>
+    </article>
+
     </div>
     <div class="sctl">
       <button type="button" id="sprev" class="btn">← Anterior</button>
@@ -683,12 +781,12 @@ body[data-focus] main>.part{margin-top:0}
   <div class="eyebrow">El hilo conductor</div>
   <h2>Cada taller concreta la decisión del anterior</h2>
   <p>El proyecto no son tres ejercicios sueltos: lo que el comité recomendó en la Semana 1 es lo que luego se modeló y se programó. Toca cada fila para ver la conexión.</p>
-  <div class="tw"><table class="thread"><thead><tr><th>Idea</th><th>Taller 1 · decidir</th><th>Taller 2 · modelar</th><th>Taller 3 · construir</th><th>Taller 4 · diversificar</th></tr></thead><tbody>
-    <tr><th scope="row">Guardar todo, crudo</th><td>Bronce crudo e inmutable; se carga primero y se transforma después (ELT).</td><td>Grano más fino: una fila por línea de ticket, desde donde se puede agregar a todo.</td><td><code>bronze.*</code>: todo en TEXT, con <code>_archivo</code> y <code>_cargado</code> en cada fila.</td><td>Los datos semiestructurados (clics, reseñas, pedidos con campos opcionales) caben en un documento sin <code>ALTER TABLE</code>.</td></tr>
-    <tr><th scope="row">Limpiar y gobernar</th><td>Capa plata con reglas de calidad (fechas, tiendas, duplicados).</td><td>Claves subrogadas y dimensiones sin texto repetido.</td><td>Raw Vault (hubs, link, satellites) y Business Vault con <code>initcap(trim(ciudad))</code>.</td><td>Sin esquema obligatorio hay que validar: esquema flexible con validación en MongoDB, claves bien pensadas en Cassandra y restricciones de unicidad en Neo4j.</td></tr>
-    <tr><th scope="row">Servir al negocio</th><td>Capa oro para Power BI confiable.</td><td>Estrella: <code>fact_ventas</code> + 4 dimensiones.</td><td><code>gold.*</code>: cuatro vistas que reconstruyen la estrella desde el Vault.</td><td>Una tabla por cada pregunta en Cassandra; recomendaciones y referidos con un solo patrón <code>MATCH</code> en Neo4j.</td></tr>
-    <tr><th scope="row">Recordar el pasado</th><td>Los reportes de ayer no deben cambiar solos.</td><td>SCD tipo 2 en <code>dim_cliente</code>.</td><td>Satellites con <code>hash_diff</code>: cada cambio es una versión nueva, nada se sobrescribe.</td><td>El pedido guarda copia histórica de nombre y precio; Cassandra sobrescribe en silencio (upsert), así que la clave debe incluir lo que distingue cada fila.</td></tr>
-    <tr><th scope="row">Equipo de 4 personas</th><td>No operar lo que no se puede sostener (sin Mesh hoy).</td><td>Estrella simple para los analistas; copo de nieve solo cuando el catálogo lo pida.</td><td>Medallion ya; Vault solo donde hay historia y auditoría; un único procedimiento de carga.</td><td>Un motor por necesidad, no por moda: MongoDB (catálogo, carrito), Cassandra (clics), Neo4j (referidos) y SQL/OLAP para los reportes.</td></tr>
+  <div class="tw"><table class="thread"><thead><tr><th>Idea</th><th>Taller 1 · decidir</th><th>Taller 2 · modelar</th><th>Taller 3 · construir</th><th>Taller 4 · diversificar</th><th>Taller 5 · unificar</th></tr></thead><tbody>
+    <tr><th scope="row">Guardar todo, crudo</th><td>Bronce crudo e inmutable; se carga primero y se transforma después (ELT).</td><td>Grano más fino: una fila por línea de ticket, desde donde se puede agregar a todo.</td><td><code>bronze.*</code>: todo en TEXT, con <code>_archivo</code> y <code>_cargado</code> en cada fila.</td><td>Los datos semiestructurados (clics, reseñas, pedidos con campos opcionales) caben en un documento sin <code>ALTER TABLE</code>.</td><td>Landing y bronze reciben los CSV tal como llegan, como texto, con <code>_archivo</code> y <code>_cargado_en</code>: aceptan hasta columnas nuevas (<code>unidades</code>, <code>canal</code>).</td></tr>
+    <tr><th scope="row">Limpiar y gobernar</th><td>Capa plata con reglas de calidad (fechas, tiendas, duplicados).</td><td>Claves subrogadas y dimensiones sin texto repetido.</td><td>Raw Vault (hubs, link, satellites) y Business Vault con <code>initcap(trim(ciudad))</code>.</td><td>Sin esquema obligatorio hay que validar: esquema flexible con validación en MongoDB, claves bien pensadas en Cassandra y restricciones de unicidad en Neo4j.</td><td>Silver tipa, deduplica y particiona por mes; Delta rechaza un esquema que no encaja salvo que se pida <code>schema_mode='merge'</code>.</td></tr>
+    <tr><th scope="row">Servir al negocio</th><td>Capa oro para Power BI confiable.</td><td>Estrella: <code>fact_ventas</code> + 4 dimensiones.</td><td><code>gold.*</code>: cuatro vistas que reconstruyen la estrella desde el Vault.</td><td>Una tabla por cada pregunta en Cassandra; recomendaciones y referidos con un solo patrón <code>MATCH</code> en Neo4j.</td><td>Gold: tablas resumen <code>ventas_tienda_mes</code> y <code>ventas_categoria_mes</code>, con la misma pregunta de gerencia del Taller 3.</td></tr>
+    <tr><th scope="row">Recordar el pasado</th><td>Los reportes de ayer no deben cambiar solos.</td><td>SCD tipo 2 en <code>dim_cliente</code>.</td><td>Satellites con <code>hash_diff</code>: cada cambio es una versión nueva, nada se sobrescribe.</td><td>El pedido guarda copia histórica de nombre y precio; Cassandra sobrescribe en silencio (upsert), así que la clave debe incluir lo que distingue cada fila.</td><td>El <code>_delta_log</code> guarda cada versión: se puede viajar en el tiempo, hasta que <code>vacuum</code> borra los archivos viejos.</td></tr>
+    <tr><th scope="row">Equipo de 4 personas</th><td>No operar lo que no se puede sostener (sin Mesh hoy).</td><td>Estrella simple para los analistas; copo de nieve solo cuando el catálogo lo pida.</td><td>Medallion ya; Vault solo donde hay historia y auditoría; un único procedimiento de carga.</td><td>Un motor por necesidad, no por moda: MongoDB (catálogo, carrito), Cassandra (clics), Neo4j (referidos) y SQL/OLAP para los reportes.</td><td>Lakehouse con archivos abiertos y tres tareas manuales (optimize, vacuum, borrado en todas las capas): barato, pero exige disciplina de un equipo de 4.</td></tr>
   </tbody></table></div>
 </section>
 
@@ -1342,11 +1440,161 @@ RETURN r.nombre AS referido, length(p) AS saltos;
   <p class="callout">Es la misma lógica de los talleres anteriores: elegir lo que el equipo puede sostener y que encaja con la pregunta, no lo que está de moda.</p>
 </section>
 
+<div class="part" id="t5">
+  <div class="pn">Taller 5 · Semana 5</div>
+  <h2>El lakehouse de RetailNova: Parquet y Delta Lake</h2>
+  <p>Rol simulado: <strong>Ingeniero de Lakehouse</strong>. Los CSV de las tiendas se convierten en tablas Delta con arquitectura medallion: <em>landing → bronze → silver → gold</em>. Todo se ejecutó de forma local con Python, <code>deltalake</code> y <code>duckdb</code>.</p>
+</div>
+
+<section id="t5-entorno">
+  <div class="eyebrow">Parte 0</div>
+  <h2>Las capas del lakehouse</h2>
+  <p>Los CSV llegan a <code>landing</code>, se guardan sin tocar en <code>bronze</code>, se limpian y tipan en <code>silver</code> (particionada por mes) y se resumen en <code>gold</code>. Bronze, silver y gold son tablas Delta: archivos Parquet más un registro de transacciones (<code>_delta_log</code>). Toca una capa para ver su volumen final.</p>
+  <div class="chips" id="lhseg" role="group" aria-label="Capa del lakehouse"></div>
+  <div class="grid2"><div class="card"><small class="muted" id="lhfmt"></small><p class="bignum" id="lhnum"></p><p class="small muted" id="lhunit"></p></div><div class="callout" id="lhnote" style="margin:0" aria-live="polite"></div></div>
+  <div class="kpis">
+    <div class="kpi"><b>37</b>archivos CSV en landing</div>
+    <div class="kpi"><b>35</b>cargas a bronze (versión 34)</div>
+    <div class="kpi"><b>40</b>entradas en el <code>_delta_log</code> de silver</div>
+    <div class="kpi"><b>35</b>pasos ejecutados con evidencia</div>
+  </div>
+  <p class="small muted">Versiones usadas: <code>deltalake 1.6.6</code>, <code>duckdb 2.0.0</code>, <code>pyarrow 26.0.1</code> y <code>pandas 3.1.2</code> (Windows 11, Python 3.14 en entorno virtual, en lugar de Google Colab). Las capturas del PDF son la salida real de cada celda.</p>
+</section>
+
+<section id="t5-parquet">
+  <div class="eyebrow">Parte 1 · Pasos 6 a 10</div>
+  <h2>CSV frente a Parquet</h2>
+  <p>Las ventas de julio (99.583 líneas, 7 columnas) se guardan en Parquet con dos algoritmos de compresión y se consulta «unidades por tienda» con DuckDB sobre ambos formatos.</p>
+  <div class="seg" role="radiogroup" aria-label="Medida a comparar" id="pqseg">
+    <button type="button" role="radio" aria-checked="true" data-m="mb">Tamaño en disco</button>
+    <button type="button" role="radio" aria-checked="false" data-m="kb">Bytes leídos</button>
+    <button type="button" role="radio" aria-checked="false" data-m="ms">Tiempo de consulta</button>
+  </div>
+  <div class="bars" id="pqbars" aria-live="polite"></div>
+  <p class="callout" id="pqnote"></p>
+  <h3>Row groups: cuántos bloques se abren</h3>
+  <p>El archivo se reescribió en 5 bloques de 20.000 filas, cada uno con su mínimo y máximo de fecha. Consulta <code>WHERE fecha = '2026-07-28'</code>:</p>
+  <div class="seg" role="radiogroup" aria-label="Orden de los datos" id="rgseg">
+    <button type="button" role="radio" aria-checked="true" data-o="ord">Datos ordenados por fecha</button>
+    <button type="button" role="radio" aria-checked="false" data-o="des">Datos desordenados</button>
+  </div>
+  <div class="rgs" id="rgs"></div>
+  <p class="small muted" id="rgnote" aria-live="polite"></p>
+  <div class="grid2">
+    <div class="card"><h4>Qué guarda el pie del archivo</h4><p class="small">Para cada columna: tamaño en disco, mínimo y máximo. <code>fecha</code> ocupa 0,6 KB (31 valores ordenados) y <code>documento_cliente</code> 168,5 KB (hasta 5.000 valores al azar), con el mismo número de filas. En total, 477,5 KB.</p></div>
+    <div class="card"><h4>Tabla 1 del taller</h4><div class="tw"><table class="nw"><thead><tr><th>Formato</th><th>MB</th><th>ms</th></tr></thead><tbody><tr><td>CSV</td><td>4,88</td><td>128</td></tr><tr><td>Parquet + snappy</td><td>0,70</td><td>—</td></tr><tr><td>Parquet + zstd</td><td>0,47</td><td>5</td></tr></tbody></table></div></div>
+  </div>
+</section>
+
+<section id="t5-silver">
+  <div class="eyebrow">Partes 2 y 3 · Pasos 11 a 23</div>
+  <h2>Bronze y Silver: cargar, deduplicar y corregir</h2>
+  <p>Bronze cargó julio y 34 archivos más, cada uno como una versión nueva (35 cargas, 201.933 filas). Silver agregó agosto día por día con <code>append</code> y ahí aparecieron los problemas. Recorre las versiones clave de la tabla silver.</p>
+  <div class="chips" id="svseg" role="group" aria-label="Versión de silver"></div>
+  <div class="bars" id="svbars" aria-live="polite"></div>
+  <p class="callout" id="svnote"></p>
+  <h3>El archivo de la tienda en línea: ¿lo acepta silver?</h3>
+  <p>El sistema nuevo envía <code>unidades</code> en lugar de <code>cantidad</code> y trae una columna <code>canal</code>.</p>
+  <div class="seg" role="radiogroup" aria-label="Intento de escritura" id="scseg">
+    <button type="button" role="radio" aria-checked="true" data-s="0">Paso 21 · tal como llega</button>
+    <button type="button" role="radio" aria-checked="false" data-s="1">Paso 22 · con el nombre corregido</button>
+    <button type="button" role="radio" aria-checked="false" data-s="2">Paso 23 · schema_mode='merge'</button>
+  </div>
+  <div class="qout"><pre><code id="sccode"></code></pre><div class="lotenote" id="scres" aria-live="polite"></div></div>
+  <div class="grid2">
+    <div class="card"><h4>Un MERGE de 7 filas</h4><p class="small">La línea 2 del ticket T-7000006 pasó de cantidad 3 (valor 10.800) a cantidad 13 (valor 46.800). Aunque cambió solo 7 filas, el log de esa versión muestra un archivo agregado y uno retirado: Parquet es inmutable, así que Delta reescribió el archivo de julio completo.</p></div>
+    <div class="card"><h4>Qué dice el <code>_delta_log</code></h4><p class="small">La versión 0 tiene cuatro acciones: <code>commitInfo</code> (escritura Overwrite por mes), <code>protocol</code>, <code>metaData</code> (11 columnas) y <code>add</code> (881.295 bytes, 99.583 filas, fechas del 2026-07-01 al 2026-07-31). Con esas estadísticas el motor decide qué archivos abrir sin leerlos.</p></div>
+  </div>
+</section>
+
+<section id="t5-historial">
+  <div class="eyebrow">Parte 4 · Pasos 24 a 30</div>
+  <h2>Historial y mantenimiento de la tabla</h2>
+  <p>El borrado del cliente <code>CC10000123</code> (Habeas Data) eliminó 48 filas y creó la versión 36. Avanza por el mantenimiento y mira qué pasa con los archivos y con el viaje en el tiempo.</p>
+  <div class="seg" role="radiogroup" aria-label="Etapa de mantenimiento" id="mtseg">
+    <button type="button" role="radio" aria-checked="true" data-e="0">Tras el borrado · v36</button>
+    <button type="button" role="radio" aria-checked="false" data-e="1">Tras optimize</button>
+    <button type="button" role="radio" aria-checked="false" data-e="2">Tras vacuum · 0 horas</button>
+  </div>
+  <div class="sw" id="mtrows" aria-live="polite"></div>
+  <p class="callout" id="mtnote"></p>
+  <h3>¿Dónde sigue el cliente borrado?</h3>
+  <div class="chips" id="hdseg" role="group" aria-label="Capa"></div>
+  <div class="grid2"><div class="card"><small class="muted">Filas del cliente CC10000123</small><p class="bignum" id="hdnum"></p></div><div class="callout" id="hdnote" style="margin:0" aria-live="polite"></div></div>
+</section>
+
+<section id="t5-gold">
+  <div class="eyebrow">Parte 5 · Pasos 31 a 34</div>
+  <h2>Gold: resúmenes para gerencia</h2>
+  <p><code>ventas_tienda_mes</code> tiene 25 filas (12 tiendas en julio, 12 en agosto y la tienda en línea en septiembre) y <code>ventas_categoria_mes</code>, 21. En julio vende más <strong>Cali Oeste</strong>: 3.443 tickets, 25.617 unidades y $277.707.100 (25.637 antes del MERGE y del borrado del cliente). Por categoría, <strong>Aseo</strong> lidera tanto en julio ($817,9 millones) como en agosto ($826,0 millones).</p>
+  <h3>Cuántos archivos lee una consulta</h3>
+  <p>Silver tiene 3 archivos vigentes, uno por mes. Elige el mes que pide la consulta:</p>
+  <div class="seg" role="radiogroup" aria-label="Mes consultado" id="gmseg">
+    <button type="button" role="radio" aria-checked="false" data-m="0">Julio</button>
+    <button type="button" role="radio" aria-checked="true" data-m="1">Agosto</button>
+    <button type="button" role="radio" aria-checked="false" data-m="2">Septiembre</button>
+  </div>
+  <div class="sw" id="gmrows" aria-live="polite"></div>
+  <p class="callout" id="gmnote"></p>
+  <div class="tw"><table class="nw"><thead><tr><th>Capa</th><th>Ruta</th><th>Versión</th><th>Filas</th><th>Archivos vigentes</th></tr></thead><tbody>
+    <tr><td>landing</td><td><code>landing/</code> · CSV</td><td>—</td><td>37 archivos</td><td>37</td></tr>
+    <tr><td>bronze</td><td><code>bronze/ventas_pos</code></td><td>34</td><td>201.933</td><td>35</td></tr>
+    <tr><td>silver</td><td><code>silver/ventas</code> (por mes)</td><td>39</td><td>198.792</td><td>3</td></tr>
+    <tr><td>gold</td><td><code>gold/ventas_tienda_mes</code></td><td>0</td><td>25</td><td>1</td></tr>
+    <tr><td>gold</td><td><code>gold/ventas_categoria_mes</code></td><td>0</td><td>21</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="t5-comparacion">
+  <div class="eyebrow">Parte 6</div>
+  <h2>Warehouse en PostgreSQL frente a lakehouse</h2>
+  <p>Elige un aspecto para ver cómo lo resuelve cada enfoque.</p>
+  <div class="chips" id="wlseg" role="group" aria-label="Aspecto"></div>
+  <div class="grid2">
+    <div class="card"><small class="muted">Warehouse · PostgreSQL / TimescaleDB</small><p id="wlw" style="margin:6px 0 0"></p></div>
+    <div class="card"><small class="muted">Lakehouse · Parquet + Delta</small><p id="wll" style="margin:6px 0 0"></p></div>
+  </div>
+</section>
+
+<section id="t5-respuestas">
+  <div class="eyebrow">Anexo B</div>
+  <h2>Hoja de respuestas</h2>
+  <p>Las once preguntas del taller, resumidas. Abre la que quieras revisar.</p>
+  <div id="qa5"></div>
+</section>
+
+<section id="t5-cierre">
+  <div class="eyebrow">Anexos A y C</div>
+  <h2>Bitácora de resultados y recomendación</h2>
+  <div class="tw"><table class="nw"><thead><tr><th>Comprobación</th><th>Resultado obtenido</th></tr></thead><tbody>
+    <tr><td>Paso 7 · MB del CSV y del Parquet con zstd</td><td>4,88 MB y 0,47 MB (snappy: 0,70 MB)</td></tr>
+    <tr><td>Paso 13 · filas y versión de bronze</td><td>201.933 filas · versión 34 (35 archivos Parquet)</td></tr>
+    <tr><td>Paso 17 · versión y archivos de silver</td><td>Versión 32 · 33 archivos Parquet</td></tr>
+    <tr><td>Paso 18 · filas sobrantes</td><td>3.088 (201.411 filas frente a 198.323 líneas distintas)</td></tr>
+    <tr><td>Paso 20 · filas actualizadas e insertadas</td><td>5 actualizadas y 2 insertadas (versión 34)</td></tr>
+    <tr><td>Paso 25 · filas en las versiones 15 y 16</td><td>147.520 y 150.608 (diferencia: 3.088)</td></tr>
+    <tr><td>Paso 27 · filas del cliente en la versión 0</td><td>33 (en la versión actual: 0; borradas: 48)</td></tr>
+    <tr><td>Paso 28 · archivos de la tabla y en disco tras optimize</td><td>3 en la tabla y 38 en disco</td></tr>
+    <tr><td>Paso 32 · categoría que más vendió en agosto</td><td>Aseo, $826,0 millones</td></tr>
+  </tbody></table></div>
+  <div class="reco">
+    <h3>Qué se lleva RetailNova</h3>
+    <ol class="stages">
+      <li><strong>Guardar todo, crudo, en archivos abiertos.</strong> Landing y bronze conservan lo que llegó; así se puede reprocesar y dar trazabilidad por archivo.</li>
+      <li><strong>Hacer la carga idempotente.</strong> Un <code>MERGE</code> por (ticket, línea) habría evitado las 3.088 filas repetidas, porque el lakehouse no tiene clave primaria.</li>
+      <li><strong>Planear el mantenimiento.</strong> Compactar con <code>optimize</code>, conservar al menos 7 días de historial antes de <code>vacuum</code> y borrar datos personales en todas las capas.</li>
+      <li><strong>Mantener SQL/OLAP donde haya reglas estrictas</strong> y usar el lakehouse para el volumen, la flexibilidad y el historial.</li>
+    </ol>
+  </div>
+  <p class="small muted">Observaciones de la ejecución: los resultados coincidieron con los esperados en todos los pasos con cifras. Con pyarrow 26 el Parquet con zstd pesó 0,47 MB (la guía anticipaba 0,40 MB con pyarrow 18) y los tiempos del Paso 10 dependen del equipo. El Paso 35 (copia a Google Drive) es opcional y no se ejecutó; se agregó una celda de apoyo para obtener las filas de las versiones 15 y 16.</p>
+  <p class="callout">Es la misma lógica de los talleres anteriores: guardar primero, gobernar después y elegir lo que el equipo puede sostener.</p>
+</section>
+
 <section id="conclusiones" data-t="conc">
   <div class="eyebrow">Conclusiones por taller</div>
   <h2>Qué concluyó cada taller y cómo funciona</h2>
   <p>Elige un taller: a la izquierda las conclusiones y a la derecha una gráfica que se puede explorar.</p>
-  <div role="tablist" aria-label="Conclusiones por taller"><button role="tab" aria-selected="true" data-tab="cc1">Taller 1 · Arquitectura</button><button role="tab" aria-selected="false" data-tab="cc2">Taller 2 · Modelo dimensional</button><button role="tab" aria-selected="false" data-tab="cc3">Taller 3 · Data Vault</button><button role="tab" aria-selected="false" data-tab="cc4">Taller 4 · NoSQL</button></div>
+  <div role="tablist" aria-label="Conclusiones por taller"><button role="tab" aria-selected="true" data-tab="cc1">Taller 1 · Arquitectura</button><button role="tab" aria-selected="false" data-tab="cc2">Taller 2 · Modelo dimensional</button><button role="tab" aria-selected="false" data-tab="cc3">Taller 3 · Data Vault</button><button role="tab" aria-selected="false" data-tab="cc4">Taller 4 · NoSQL</button><button role="tab" aria-selected="false" data-tab="cc5">Taller 5 · Lakehouse</button></div>
 
   <div role="tabpanel" id="cc1" class="ccgrid">
     <div class="ccl"><h3>La arquitectura correcta depende del momento</h3>
@@ -1412,6 +1660,21 @@ RETURN r.nombre AS referido, length(p) AS saltos;
       <div class="hbars" id="engchart" aria-live="polite"></div>
       <p class="small muted" id="engtext"></p></div>
   </div>
+
+  <div role="tabpanel" id="cc5" class="ccgrid" hidden>
+    <div class="ccl"><h3>Archivos abiertos, capas y disciplina</h3>
+      <ul>
+        <li><strong>Parquet.</strong> El mismo mes pasó de 4,88 MB a 0,47 MB y la consulta, de 128 ms a 5 ms: lee solo las columnas que necesita.</li>
+        <li><strong>Bronze guarda todo.</strong> Aceptó el reenvío y las columnas nuevas; silver decide qué se limpia.</li>
+        <li><strong>Sin clave primaria.</strong> El <code>append</code> duplicó 3.088 filas; la solución es una carga idempotente con <code>MERGE</code>.</li>
+        <li><strong>Historial no es olvido.</strong> Tras el borrado, la versión 0 aún tenía 33 filas del cliente; solo <code>vacuum</code> las eliminó.</li>
+        <li><strong>Costo:</strong> optimize, vacuum y el borrado en todas las capas son manuales.</li>
+      </ul></div>
+    <div class="ccr"><h4>CSV frente a Parquet con zstd</h4>
+      <div class="chips" id="lkchips" role="group" aria-label="Medida"><button type="button" class="chip on" data-k="0">Tamaño (MB)</button><button type="button" class="chip" data-k="1">Bytes leídos (KB)</button><button type="button" class="chip" data-k="2">Tiempo (ms)</button></div>
+      <div class="hbars t5" id="lkchart" aria-live="polite"></div>
+      <p class="small muted" id="lktext"></p></div>
+  </div>
 </section>
 
 <section id="entregables">
@@ -1422,10 +1685,11 @@ RETURN r.nombre AS referido, length(p) AS saltos;
     <div class="card"><h4>Taller 2 · Modelo dimensional</h4><p class="small muted">Estrella, grano, copo de nieve, SCD y aditividad.</p><p><a href="Taller2_RetailNova_Resuelto.pdf">Taller 2 resuelto (PDF)</a></p></div>
     <div class="card"><h4>Taller 3 · Data Vault y Medallion</h4><p class="small muted">Bronze, Raw Vault, Gold, bitácora y respuestas.</p><p><a href="Taller3_RetailNova_DataVault_Resuelto.pdf">Taller 3 resuelto (PDF)</a></p></div>
     <div class="card"><h4>Taller 4 · NoSQL</h4><p class="small muted">MongoDB, Cassandra y Neo4j: consultas, comparación y hoja de respuestas.</p><p><a href="Taller4_NoSQL_Resuelto.pdf">Taller 4 resuelto (PDF)</a></p></div>
+    <div class="card"><h4>Taller 5 · Lakehouse</h4><p class="small muted">Parquet, capas bronze, silver y gold, Delta Lake, MERGE, viaje en el tiempo y mantenimiento.</p><p><a href="Taller5_Lakehouse_Resuelto.pdf">Taller 5 resuelto (PDF)</a></p></div>
   </div>
   <h3>Diagramas interactivos del Taller 1</h3>
   <p><a href="diagramas/d1-actual.html">RetailNova hoy: ETL nocturno hacia un DW</a> · <a href="diagramas/d2-recorrido-a.html">Recorrido A: quiebre de stock</a> · <a href="diagramas/d3-recorrido-b.html">Recorrido B: fallas de neveras</a> · <a href="diagramas/d4-recorrido-c.html">Recorrido C: opinión de la marca Nova</a> · <a href="diagramas/d5-etl-vs-elt.html">ETL frente a ELT</a> · <a href="diagramas/d6-anio2-hibrida.html">Año 2: lakehouse con ingesta híbrida</a> · <a href="diagramas/d7-anio5-mesh.html">Año 5: Data Mesh</a>.</p>
-  <footer>RetailNova es una empresa ficticia creada para el curso. Diagramas del Taller 1 generados con Archify; los esquemas de los talleres 2, 3 y 4 son SVG propios de esta página.</footer>
+  <footer>RetailNova es una empresa ficticia creada para el curso. Diagramas del Taller 1 generados con Archify; los esquemas de los talleres 2, 3, 4 y 5 son SVG propios de esta página.</footer>
 </section>
 </main>
 </div>
@@ -1650,6 +1914,100 @@ RETURN r.nombre AS referido, length(p) AS saltos;
   function draw(e){box.innerHTML=V.map(function(x,i){return '<div class="hrow'+(i===e?' win':'')+'" style="grid-template-columns:110px minmax(0,1fr) 90px"><span>'+N[i]+'</span><div class="track"><div class="fill" style="width:0" data-w="'+(x/4*100)+'"></div></div><b style="text-align:right">'+x+' '+U[i]+'</b></div>'}).join('');animBars(box);$('engtext').textContent=TX[e];}
   var ec=$('engchips'); ec.addEventListener('click',function(ev){var b=ev.target.closest('button'); if(!b) return;[].forEach.call(ec.children,function(c){c.classList.toggle('on',c===b)});draw(+b.dataset.e)}); draw(0);})();
 
+ // ===== Taller 5: Lakehouse =====
+ function chips(el,items,cb){ if(!el) return; el.innerHTML=items.map(function(t,i){return '<button type="button" class="chip'+(i?'':' on')+'" data-i="'+i+'">'+t+'</button>'}).join('');
+  el.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return;[].forEach.call(el.children,function(c){c.classList.toggle('on',c===b)});cb(+b.dataset.i)}); cb(0); }
+
+ // Capas
+ var LH=[['landing','CSV','37','archivos CSV recibidos','Los archivos tal como llegan de las tiendas: el de julio pesa 4.993,9 KB y cada día de agosto, 150-170 KB. El reenvío del 15 pesa igual que el original (primera pista de duplicado).'],
+  ['bronze','Delta · versión 34','201.933','filas, todo como texto','Todo lo recibido, sin corregir: incluye el reenvío y las correcciones, con las columnas de auditoría <code>_archivo</code> y <code>_cargado_en</code>. 35 cargas, 35 archivos Parquet.'],
+  ['silver','Delta · versión 39','198.792','filas limpias y tipadas','Tipos correctos, precio del catálogo, valor por línea y mes, sin duplicados y sin el cliente borrado. Particionada por mes: 3 archivos vigentes.'],
+  ['gold','Delta · versión 0','2','tablas resumen','<code>ventas_tienda_mes</code> (25 filas) y <code>ventas_categoria_mes</code> (21 filas): una tabla por pregunta del negocio.']];
+ chips($('lhseg'),LH.map(function(l){return l[0]}),function(i){$('lhfmt').textContent=LH[i][1];$('lhnum').textContent=LH[i][2];$('lhunit').textContent=LH[i][3];$('lhnote').innerHTML=LH[i][4]});
+
+ // CSV frente a Parquet
+ var PQ={mb:{r:[['CSV',4.88,'4,88 MB'],['Parquet snappy',0.70,'0,70 MB'],['Parquet zstd',0.47,'0,47 MB']],n:'El CSV guarda cada valor como texto, fila por fila y sin comprimir. Parquet guarda por columna, codifica con diccionario las columnas de pocos valores (12 tiendas, 24 productos) y comprime: <b>unas 10,4 veces menos con zstd</b>.'},
+  kb:{r:[['CSV',4993.9,'4.993,9 KB'],['Parquet zstd',69.9,'69,9 KB']],n:'La consulta solo necesita <code>tienda</code> (36,5 KB) y <code>cantidad</code> (33,4 KB). En CSV hay que leer y separar por comas todo el archivo: <b>unas 71 veces más bytes</b>.'},
+  ms:{r:[['CSV',128,'128 ms'],['Parquet zstd',5,'5 ms']],n:'Los dos formatos devuelven lo mismo (Cali Oeste 25.637, Palmira 25.305, Cali Centro 25.237), pero Parquet fue <b>unas 26 veces más rápido</b>. Los milisegundos dependen del equipo; la proporción se mantiene.'}};
+ function drawPQ(k){var el=$('pqbars'); if(!el) return; var d=PQ[k],mx=d.r[0][1];
+  el.innerHTML=d.r.map(function(r,i){return '<div class="bar'+(i===d.r.length-1?' hot':'')+'"><span style="font-size:13px">'+r[0]+'</span><div class="track"><div class="fill" style="width:0" data-w="'+(r[1]/mx*100)+'"></div></div><span class="v">'+r[2]+'</span></div>'}).join('');
+  animBars(el); $('pqnote').innerHTML=d.n;}
+ seg($('pqseg'),function(b){drawPQ(b.dataset.m)}); drawPQ('mb');
+ function drawRG(o){var el=$('rgs'); if(!el) return; var h='';
+  for(var i=0;i<5;i++){var op=o==='des'||i===3;h+='<div class="'+(op?'open':'skip')+'"><b>Bloque '+(i+1)+'</b>'+(i<4?'20.000':'19.583')+' filas<br>'+(op?'se abre':'se salta')+'</div>'}
+  el.innerHTML=h;
+  $('rgnote').innerHTML=o==='ord'?'Ordenados, cada bloque cubre unos seis días; solo el bloque 4 (25 al 31 de julio) puede contener el 28: <b>se abre 1 de 5</b> (Pregunta 2b).':'Si las fechas estuvieran desordenadas, cada bloque tendría mínimo cerca del 1 y máximo cerca del 31: <b>habría que abrir los 5</b>.';}
+ seg($('rgseg'),function(b){drawRG(b.dataset.o)}); drawRG('ord');
+
+ // Versiones de silver
+ var SV=[['v0',99583,'WRITE','Carga de julio: un solo archivo Parquet, partición mes=2026-07.'],
+  ['v15',147520,'WRITE','Append del 15 de agosto.'],
+  ['v16',150608,'WRITE','Append del <b>reenvío</b>: +3.088 filas duplicadas. El append no comprueba si la línea ya existe.'],
+  ['v32',201411,'WRITE','Último archivo de agosto: 33 archivos Parquet, uno grande para julio y 32 pequeños de unos 35 KB.'],
+  ['v33',198323,'DELETE','Se borra el reenvío filtrando por <code>_archivo</code>: −3.088 filas, sin escribir ningún archivo nuevo.'],
+  ['v34',198325,'MERGE','Correcciones: <b>5 actualizadas y 2 insertadas</b>. Se reescribió el archivo de julio.'],
+  ['v35',198840,'WRITE','Archivo de la tienda en línea: +515 filas y la columna nueva <code>canal</code> (12 columnas).'],
+  ['v36',198792,'DELETE','Borrado del cliente CC10000123 (Habeas Data): −48 filas. Las versiones 37 a 39 son optimize y vacuum.']];
+ chips($('svseg'),SV.map(function(v){return v[0]}),function(i){var v=SV[i],el=$('svbars');
+  el.innerHTML='<div class="bar hot"><span>'+v[2]+'</span><div class="track"><div class="fill" style="width:0" data-w="'+(v[1]/201411*100)+'"></div></div><span class="v">'+fmt(v[1])+' filas</span></div>';animBars(el);$('svnote').innerHTML=v[3]});
+ var SC=[["write_deltalake(silver, df_web, mode='append')\n# df_web trae: unidades, canal\n# y no trae: cantidad",'<span class="st no">Rechazada</span> <b>SchemaMismatchError.</b> Faltaba <code>cantidad</code> y sobraban <code>canal</code> y <code>unidades</code>. Silver no acepta en silencio un archivo que no encaja.'],
+  ["df_web = df_web.rename(columns={'unidades':'cantidad'})\nwrite_deltalake(silver, df_web, mode='append')",'<span class="st no">Rechazada</span> Ahora solo sobra <code>canal</code>, y Delta vuelve a rechazarla: una columna nueva no se acepta por accidente.'],
+  ["write_deltalake(silver, df_web, mode='append',\n                 schema_mode='merge')",'<span class="st ok">Aceptada</span> La tabla llega a la versión 35 con <b>12 columnas</b>: <code>canal</code> aparece al final y solo vale <code>web</code> en las 515 filas nuevas. Por mes: 99.585 en julio, 98.740 en agosto y 515 en septiembre.']];
+ function drawSC(k){$('sccode').textContent=SC[k][0];$('scres').innerHTML=SC[k][1]}
+ seg($('scseg'),function(b){drawSC(+b.dataset.s)}); drawSC(0);
+
+ // Mantenimiento: optimize y vacuum
+ var MT=[{r:[['Archivos que usa la tabla','29',''],['Archivos en disco','37',''],['Cliente en la versión actual','0 filas',''],['Cliente en <code>version=0</code>','33 filas','']],n:'El borrado solo dejó de mostrar los datos en la versión actual: las versiones anteriores siguen apuntando a los archivos viejos.'},
+  {r:[['Archivos que usa la tabla','3',''],['Archivos en disco','38',''],['Cliente en la versión actual','0 filas',''],['Cliente en <code>version=0</code>','33 filas','']],n:'<b>optimize</b> agregó 1 archivo y retiró 27, pero el disco <b>subió</b> a 38: los archivos viejos siguen ahí porque las versiones anteriores los necesitan (Pregunta 10).'},
+  {r:[['Archivos que usa la tabla','3',''],['Archivos en disco','3',''],['Cliente en la versión actual','0 filas',''],['Cliente en <code>version=0</code>','FileNotFoundError','err']],n:'<b>vacuum</b> con 0 horas borró 35 archivos que ninguna versión actual usa (quedan julio, agosto y septiembre). El log recuerda la versión 0, pero su Parquet ya no existe. En una empresa se conservan al menos 7 días.'}];
+ function drawMT(k){var el=$('mtrows'); if(!el) return;
+  el.innerHTML=MT[k].r.map(function(r){return '<div class="sr'+(r[2]?' '+r[2]:'')+'"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');$('mtnote').innerHTML=MT[k].n;}
+ seg($('mtseg'),function(b){drawMT(+b.dataset.e)}); drawMT(0);
+ var HD=[['silver','0','En la versión actual no queda nada. Con <code>vacuum</code> los archivos viejos también desaparecieron del disco.'],
+  ['landing','48','Los CSV originales siguen con las 48 filas del cliente.'],
+  ['bronze','48','Bronze las guarda como texto, también en sus versiones anteriores.'],
+  ['pruebas','33','Los Parquet de julio de la carpeta <code>pruebas</code> conservan 33 filas.'],
+  ['gold','0','Gold no tiene <code>documento_cliente</code>: solo guarda totales.']];
+ chips($('hdseg'),HD.map(function(h){return h[0]}),function(i){$('hdnum').textContent=HD[i][1];$('hdnote').innerHTML=HD[i][2]+(HD[i][1]==='0'?'':' <b>Habeas Data exige borrar aquí también.</b>')});
+
+ // Gold: archivos leídos por mes
+ var GM=[['mes=2026-07','99.552','1 al 31 de julio'],['mes=2026-08','98.725','agosto'],['mes=2026-09','515','solo el primer día de la tienda en línea']];
+ function drawGM(k){var el=$('gmrows'); if(!el) return;
+  el.innerHTML=GM.map(function(g,i){return '<div class="sr'+(i===k?'':' off')+'"><span><code>'+g[0]+'</code> · '+g[2]+'</span><b>'+g[1]+' filas · '+(i===k?'se lee':'se salta')+'</b></div>'}).join('');
+  $('gmnote').innerHTML='La consulta lee <b>1 de 3 archivos</b>: con las estadísticas del log (mínimo y máximo de fecha por archivo) el motor decide qué abrir sin leerlos.';}
+ seg($('gmseg'),function(b){drawGM(+b.dataset.m)}); drawGM(1);
+
+ // Warehouse frente a lakehouse
+ var WL=[['Almacenamiento','Dentro del servidor de base de datos.','Archivos en carpetas; en la nube sería un almacenamiento de objetos barato.'],
+  ['Formato','Propio del motor.','Abierto: Parquet y JSON. Lo leyeron Python, pandas y DuckDB.'],
+  ['Duplicados','La clave primaria rechaza (ticket, linea) repetido.','El append aceptó 3.088 filas repetidas (Paso 18); hubo que detectarlas y borrarlas.'],
+  ['Cambiar una fila','UPDATE en el lugar.','MERGE: 7 filas cambiadas reescribieron un archivo de ~99.500 filas (Paso 20).'],
+  ['Historial','Hay que construirlo con tablas de auditoría.','Cada versión queda en el log y se consulta con <code>version=n</code> (Paso 25).'],
+  ['Cambios de esquema','ALTER TABLE explícito.','Rechazados salvo <code>schema_mode=\'merge\'</code> (Pasos 21-23).'],
+  ['Borrado de datos','DELETE y listo.','DELETE no basta: hay que correr <code>vacuum</code> y limpiar landing y bronze (Pasos 27-30).']];
+ chips($('wlseg'),WL.map(function(w){return w[0]}),function(i){$('wlw').innerHTML=WL[i][1];$('wll').innerHTML=WL[i][2]});
+
+ // Hoja de respuestas T5
+ var QA5=[
+  ['1 · ¿Por qué Parquet pesa tanto menos que el CSV?','El CSV guarda cada valor como texto, fila por fila y sin comprimir. Parquet guarda cada columna por separado, así que valores parecidos quedan juntos: codifica con diccionario las columnas de pocos valores, repite poco las fechas ordenadas y guarda los números como enteros binarios. Después comprime (zstd más que snappy). Medido: 4,88 MB en CSV, 0,70 MB con snappy y 0,47 MB con zstd.'],
+  ['2 · ¿Por qué fecha ocupa 0,6 KB y documento_cliente 168,5 KB? ¿Cuántos row groups abre la consulta de una fecha?','Depende de cuántos valores distintos tiene la columna y de cómo vienen ordenados: <code>fecha</code> tiene 31 valores en orden; <code>documento_cliente</code>, hasta 5.000 al azar. Para <code>fecha = \'2026-07-28\'</code> solo el grupo 4 (25 al 31 de julio) puede contenerla: abre 1 de 5. Si los datos estuvieran desordenados habría que abrir los cinco.'],
+  ['3 · ¿Por qué el CSV tardó 128 ms y el Parquet 5 ms?','Por Parquet la consulta lee solo <code>tienda</code> y <code>cantidad</code>: 69,9 KB de 477,5 KB. En el CSV las columnas están entremezcladas, así que debe leer y separar por comas todo el archivo (4.993,9 KB, unas 71 veces más), y además convertir texto a números.'],
+  ['4 · ¿Por qué bronze acepta todo?','Bronze es la copia fiel de lo que llegó. Si rechazara o corrigiera al recibir, se perdería información que quizá no se pueda volver a pedir. Aceptando todo como texto y con columnas nuevas, la ingesta nunca se rompe y las decisiones de limpieza se toman en silver, donde se pueden repetir. <code>_archivo</code> da trazabilidad (sirvió para ubicar y borrar el reenvío) y <code>_cargado_en</code> agrega el cuándo.'],
+  ['5 · ¿Qué guarda la acción add del _delta_log?','La ruta, los valores de partición (<code>mes=2026-07</code>), el tamaño en bytes (881.295), la fecha de modificación, <code>dataChange</code> y las estadísticas por columna: <code>numRecords</code> (99.583), <code>minValues</code>, <code>maxValues</code> y <code>nullCount</code>. Con eso el motor decide qué archivos abrir leyendo solo el log. En agosto, una consulta de una fecha abriría 1 de 32 archivos.'],
+  ['6 · ¿Cómo evitar los duplicados del reenvío?','Con una carga idempotente: un <code>MERGE</code> por (ticket, linea) que actualiza si existe e inserta si no; o borrar primero las filas de ese archivo o fecha y reescribirlas (<code>replaceWhere</code>); o llevar un control de los <code>_archivo</code> ya cargados. Así ejecutar la misma carga una o varias veces deja la tabla en el mismo estado.'],
+  ['7 · ¿Por qué 7 filas cambiadas reescribieron un archivo de ~99.500?','Un archivo Parquet es inmutable: sus columnas están codificadas y comprimidas por bloques y el pie guarda desplazamientos y estadísticas; además los almacenes de objetos no permiten editar en el lugar. Delta escribe un archivo nuevo y registra, de forma atómica, un <code>add</code> y un <code>remove</code>. Así los lectores ven una versión consistente y se conserva el historial. El costo es la amplificación de escritura; las particiones y los archivos más pequeños la reducen.'],
+  ['8 · ¿Qué habría pasado si silver aceptara el archivo web sin avisar?','Las 515 líneas web quedarían con <code>cantidad</code> vacía mientras <code>valor</code> sí se calculó con <code>unidades</code>: cualquier reporte que sume cantidad subestimaría las ventas en línea. Delta lo evitó rechazando el archivo. Quien debe decidir que «unidades» es «cantidad» es el dueño del dato (equipo de la tienda en línea y data steward) con ingeniería de datos, y debe quedar en un contrato de datos o en el catálogo.'],
+  ['9 · ¿Se borró de verdad al cliente (Habeas Data)?','El DELETE solo ocultó los datos en la versión actual; la versión 0 aún mostraba 33 filas. Se borraron de silver con <code>vacuum</code>. Pero siguen en landing (48 filas), bronze (48, también en versiones anteriores), pruebas (33) y en cualquier copia, como Drive. Gold no los tiene. Para cumplir hay que borrar también en bronze y landing y aplicar vacuum en cada tabla.'],
+  ['10 · ¿Por qué el disco tenía 38 archivos tras optimize y por qué no usar vacuum con 0 horas?','Porque <code>optimize</code> no borra nada: escribe el archivo grande y marca los 27 pequeños como retirados, pero siguen siendo necesarios para las versiones anteriores y para lectores que consultan una versión antigua. Con vacuum de 0 horas se destruye el viaje en el tiempo, se pueden romper consultas en curso y borrar archivos de escrituras sin confirmar. Delta recomienda conservar al menos 7 días.'],
+  ['11 · Dos ventajas del lakehouse y dos cosas que la base de datos hacía mejor','Ventajas: (1) almacenamiento barato y separado del cómputo, en formato abierto que leen varios motores; (2) acepta todo y lo ordena por capas, con historial y evolución de esquema incorporados. Lo que la base de datos hacía mejor: (1) hacer cumplir restricciones (la clave primaria habría rechazado el reenvío) y actualizar una fila en el lugar; (2) mantenimiento automático y permisos finos (en TimescaleDB corren solos las agregaciones continuas, la compresión y la retención; aquí optimize y vacuum son manuales).']];
+ var qa5=$('qa5'); if(qa5) qa5.innerHTML=QA5.map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join('');
+
+ // Conclusiones T5
+ (function(){var box=$('lkchart'); if(!box) return;
+  var D=[[['CSV',4.88,'4,88 MB'],['Parquet zstd',0.47,'0,47 MB']],[['CSV',4993.9,'4.993,9 KB'],['Parquet zstd',69.9,'69,9 KB']],[['CSV',128,'128 ms'],['Parquet zstd',5,'5 ms']]],
+   TX=['Unas 10,4 veces menos espacio: Parquet guarda por columnas y comprime.','Unas 71 veces menos bytes leídos: solo se abren las columnas <code>tienda</code> y <code>cantidad</code>.','Unas 26 veces más rápido en este equipo; la proporción es lo que importa.'];
+  chips($('lkchips'),['Tamaño (MB)','Bytes leídos (KB)','Tiempo (ms)'],function(k){var d=D[k];box.innerHTML=d.map(function(r,i){return '<div class="hrow'+(i===1?' win':'')+'"><span>'+r[0]+'</span><div class="track"><div class="fill" style="width:0" data-w="'+(r[1]/d[0][1]*100)+'"></div></div><b>'+r[2]+'</b></div>'}).join('');animBars(box);$('lktext').innerHTML=TX[k];});})();
+
  // Story time
  var story=$('story');
  if(story){ story.classList.add('js');
@@ -1667,12 +2025,12 @@ RETURN r.nombre AS referido, length(p) AS saltos;
   go(0);}
 
  // Menú dinámico: grupos, enfoque por taller, progreso
- var main=document.querySelector('main'),ORD=['story','t1','t2','t3','t4','conc'],curT='intro';
+ var main=document.querySelector('main'),ORD=['story','t1','t2','t3','t4','t5','conc'],curT='intro';
  [].forEach.call(main.children,function(el){var id=el.id;
-  if(id==='historia')curT='story';else if(id==='t1')curT='t1';else if(id==='t2')curT='t2';else if(id==='t3')curT='t3';else if(id==='t4')curT='t4';else if(id==='conclusiones')curT='conc';
+  if(id==='historia')curT='story';else if(id==='t1')curT='t1';else if(id==='t2')curT='t2';else if(id==='t3')curT='t3';else if(id==='t4')curT='t4';else if(id==='t5')curT='t5';else if(id==='conclusiones')curT='conc';
   el.dataset.t=(id==='hilo'||id==='inicio')?'intro':curT;});
  var fnav=document.createElement('div');fnav.className='fnav';fnav.innerHTML='<button type="button" class="btn" id="fprev"></button><button type="button" class="btn primary" id="fnext"></button>';main.appendChild(fnav);
- var NM={story:'Historia',t1:'Taller 1',t2:'Taller 2',t3:'Taller 3',t4:'Taller 4',conc:'Cierre'};
+ var NM={story:'Historia',t1:'Taller 1',t2:'Taller 2',t3:'Taller 3',t4:'Taller 4',t5:'Taller 5',conc:'Cierre'};
  var groups=[].slice.call(document.querySelectorAll('.ngrp')),fchips=[].slice.call(document.querySelectorAll('.fchip'));
  function openGroup(g,only){groups.forEach(function(x){var o=x.dataset.g===g||(!only&&x.classList.contains('open')&&x.dataset.g!==g&&false);x.classList.toggle('open',x.dataset.g===g);x.querySelector('.ghead').setAttribute('aria-expanded',x.dataset.g===g)})}
  function setFocus(f,keepScroll){
